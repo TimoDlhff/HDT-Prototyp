@@ -1,0 +1,202 @@
+.body-point-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+  color: #17202a;
+  background: #f3f7fb;
+}
+
+.body-point-header,
+.body-point-toolbar,
+.body-point-viewer,
+.body-point-stats {
+  width: 100%;
+  max-width: 1180px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.body-point-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.body-point-header p,
+.body-point-header h1 {
+  margin: 0;
+}
+
+.body-point-header p {
+  color: #607084;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.body-point-header h1 {
+  color: #111827;
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.body-point-header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #136f63;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.body-point-toolbar,
+.body-point-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.body-point-toolbar label,
+.body-point-stats div {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d8e1eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.body-point-toolbar span,
+.body-point-stats span {
+  display: block;
+  color: #607084;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.body-point-toolbar strong,
+.body-point-stats strong {
+  display: block;
+  overflow: hidden;
+  margin-top: 4px;
+  color: #0f172a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body-point-toolbar select {
+  width: 100%;
+  min-height: 32px;
+  margin-top: 4px;
+  border: 0;
+  color: #0f172a;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+}
+
+.body-point-toolbar input[type="range"] {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: #136f63;
+}
+
+.body-point-toolbar button {
+  min-height: 58px;
+  border-radius: 8px;
+  background: #136f63;
+}
+
+.body-point-viewer {
+  position: relative;
+  overflow: hidden;
+  min-height: 64vh;
+  border: 1px solid #d8e1eb;
+  border-radius: 8px;
+  background: #0b1218;
+}
+
+.body-point-canvas {
+  display: block;
+  width: 100%;
+  height: 64vh;
+  min-height: 520px;
+  outline: none;
+  touch-action: none;
+}
+
+.body-point-badge,
+.body-point-error {
+  position: absolute;
+  z-index: 2;
+}
+
+.body-point-badge {
+  top: 12px;
+  right: 12px;
+  min-width: 126px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: #dce7f4;
+  background: rgba(13, 21, 29, 0.78);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.body-point-error {
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #f0f7ff;
+  background: rgba(13, 21, 29, 0.88);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.body-point-stats {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .body-point-toolbar,
+  .body-point-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .body-point-canvas {
+    height: 56vh;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 520px) {
+  .body-point-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .body-point-header > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .body-point-toolbar,
+  .body-point-stats {
+    grid-template-columns: 1fr;
+  }
+}

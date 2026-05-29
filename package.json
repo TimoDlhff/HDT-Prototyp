@@ -1,0 +1,39 @@
+{
+  "name": "skin-twin-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/prepare-capacitor-android.mjs",
+    "dev": "vite --host",
+    "anny:server": "node scripts/anny-preview-server.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "android:sync": "npm run build && npx cap sync android && node scripts/prepare-capacitor-android.mjs",
+    "android:open": "npx cap open android",
+    "android:studio": "npm run android:sync && npx cap open android",
+    "ios:add": "node scripts/ensure-capacitor-ios.mjs",
+    "ios:sync": "npm run build && node scripts/ensure-capacitor-ios.mjs && npx cap sync ios && node scripts/prepare-capacitor-ios.mjs",
+    "sync:ios": "npm run ios:sync",
+    "ios:open": "npx cap open ios",
+    "ios:xcode": "npm run ios:sync && npx cap open ios"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.4.1",
+    "@babylonjs/loaders": "^9.4.1",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.6.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.14.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

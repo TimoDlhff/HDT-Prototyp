@@ -1,0 +1,516 @@
+.usertest-page {
+  min-height: 100vh;
+  color: #ffffff;
+  background: #05070a;
+}
+
+.usertest-start {
+  display: grid;
+  min-height: 100vh;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  place-items: center;
+}
+
+.usertest-start-button {
+  width: min(100%, 280px);
+  min-height: 64px;
+  border-radius: 12px;
+  background: #0f766e;
+  box-shadow: 0 14px 28px rgba(15, 118, 110, 0.22);
+  font-size: 1.05rem;
+}
+
+.usertest-page-camera {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #05070a;
+}
+
+.usertest-camera-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  transition: opacity 0.18s ease;
+}
+
+.usertest-page-camera.is-reviewing .usertest-camera-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.usertest-camera-top {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+
+.usertest-icon-button {
+  display: grid;
+  width: 42px;
+  min-width: 42px;
+  height: 34px;
+  min-height: 34px;
+  place-items: center;
+  padding: 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.usertest-close-button {
+  border-radius: 12px;
+  color: #ffffff;
+  background: #ef4444;
+}
+
+.usertest-flash-button {
+  width: 34px;
+  min-width: 34px;
+  border-radius: 999px;
+  color: #1f2937;
+  background: rgba(229, 231, 235, 0.92);
+  font-size: 1.05rem;
+}
+
+.usertest-flash-button.is-active {
+  color: #1f1600;
+  background: #ffd166;
+}
+
+.usertest-camera-stage {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 390px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 14px 0 2px;
+}
+
+.usertest-mode-choice {
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 260px);
+}
+
+.usertest-mode-choice button {
+  min-height: 34px;
+  border: 1px solid rgba(17, 24, 39, 0.58);
+  border-radius: 12px;
+  padding: 7px 12px;
+  color: #111827;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  font-size: 0.72rem;
+}
+
+.usertest-mode-choice button.is-active {
+  color: #ffffff;
+  border-color: rgba(15, 118, 110, 0.82);
+  background: #0f766e;
+}
+
+.usertest-viewfinder {
+  --focus-center-y: 45%;
+  --focus-size: 360px;
+  --focus-half: 180px;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: #101820;
+}
+
+.usertest-camera-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  background: #101820;
+}
+
+/* Native Kamera-Vorschau aktiv: Hintergruende der Usertest-Flaeche
+   transparent schalten, damit die native Kamera-Ebene durchscheint.
+   Buttons, Pillen und Rahmen behalten ihre eigenen Hintergruende. */
+html.hdt-native-camera-active .usertest-page,
+html.hdt-native-camera-active .usertest-page-camera,
+html.hdt-native-camera-active .usertest-viewfinder,
+html.hdt-native-camera-active .usertest-camera-video {
+  background: transparent;
+}
+
+.usertest-focus-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.usertest-focus-blur {
+  position: absolute;
+  display: block;
+  background: rgba(5, 7, 10, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+.usertest-focus-blur-top {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--focus-center-y) - var(--focus-half));
+}
+
+.usertest-focus-blur-right {
+  top: calc(var(--focus-center-y) - var(--focus-half));
+  right: 0;
+  bottom: calc(100% - var(--focus-center-y) - var(--focus-half));
+  left: calc(50% + var(--focus-half));
+}
+
+.usertest-focus-blur-bottom {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  top: calc(var(--focus-center-y) + var(--focus-half));
+}
+
+.usertest-focus-blur-left {
+  top: calc(var(--focus-center-y) - var(--focus-half));
+  right: calc(50% + var(--focus-half));
+  bottom: calc(100% - var(--focus-center-y) - var(--focus-half));
+  left: 0;
+}
+
+.usertest-center-guide {
+  position: absolute;
+  z-index: 3;
+  top: var(--focus-center-y);
+  left: 50%;
+  width: var(--focus-size);
+  height: var(--focus-size);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(15, 118, 110, 0.42),
+    0 16px 40px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.usertest-center-guide::before,
+.usertest-center-guide::after {
+  position: absolute;
+  content: "";
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.usertest-center-guide::before {
+  left: 50%;
+  top: 42%;
+  width: 2px;
+  height: 16%;
+  transform: translateX(-50%);
+}
+
+.usertest-center-guide::after {
+  left: 42%;
+  top: 50%;
+  width: 16%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.usertest-camera-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  color: #111827;
+  text-align: center;
+  background: #dbe3ef;
+}
+
+.usertest-camera-placeholder strong {
+  font-size: 0.95rem;
+}
+
+.usertest-camera-placeholder span {
+  max-width: 280px;
+  color: #334155;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.usertest-camera-placeholder button {
+  min-height: 38px;
+  border-radius: 999px;
+  background: #0f766e;
+  font-size: 0.82rem;
+}
+
+.usertest-readiness-row {
+  z-index: 4;
+  display: grid;
+  grid-row: 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 10px 14px;
+  width: min(100%, 300px);
+  margin-bottom: clamp(24px, 7vh, 64px);
+}
+
+.usertest-page-camera.is-auto .usertest-readiness-row {
+  margin-bottom: clamp(70px, 16vh, 138px);
+}
+
+.usertest-fulfilled-count {
+  grid-column: 1 / -1;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.46);
+}
+
+.usertest-condition-pill {
+  display: grid;
+  min-width: 0;
+  min-height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  padding: 7px 9px;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.usertest-condition-pill:last-child {
+  grid-column: 1 / -1;
+  min-width: 112px;
+}
+
+.usertest-condition-pill.is-ready {
+  background: #0f9f7a;
+  box-shadow: 0 10px 22px rgba(15, 159, 122, 0.22);
+}
+
+.usertest-condition-pill.is-blocked {
+  background: #dc2626;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.22);
+}
+
+.usertest-shutter-button {
+  z-index: 4;
+  display: grid;
+  grid-row: 4;
+  width: 86px;
+  height: 86px;
+  min-height: 86px;
+  place-items: center;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38);
+}
+
+.usertest-shutter-button span {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: #f8fafc;
+}
+
+.usertest-shutter-button:disabled span {
+  background: rgba(248, 250, 252, 0.54);
+}
+
+.usertest-review-screen,
+.usertest-result-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  color: #111827;
+  background: #ffffff;
+}
+
+.usertest-review-screen img,
+.usertest-result-screen img {
+  display: block;
+  width: min(78vw, 360px);
+  max-height: 52vh;
+  aspect-ratio: 1;
+  border: 1px solid rgba(17, 24, 39, 0.58);
+  border-radius: 2px;
+  background: #dbe3ef;
+  object-fit: cover;
+}
+
+.usertest-review-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 72px);
+  gap: 16px;
+  width: max-content;
+}
+
+.usertest-review-actions button {
+  display: grid;
+  width: 72px;
+  min-height: 56px;
+  place-items: center;
+  border-radius: 12px;
+  padding: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.usertest-keep-button {
+  background: #0f9f7a;
+}
+
+.usertest-discard-button {
+  background: #dc2626;
+}
+
+.usertest-restart-button {
+  width: min(100%, 260px);
+  min-height: 52px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #0f9f7a;
+  box-shadow: 0 12px 24px rgba(15, 159, 122, 0.22);
+  font-size: 0.94rem;
+}
+
+.usertest-photo-date {
+  display: block;
+  width: min(78vw, 360px);
+  margin-top: -12px;
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+@media (max-width: 520px) {
+  .usertest-camera-layer {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .usertest-viewfinder {
+    --focus-size: 76vw;
+    --focus-half: 38vw;
+  }
+
+  .usertest-camera-stage {
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .usertest-readiness-row {
+    gap: 8px;
+    width: min(100%, 330px);
+  }
+
+  .usertest-condition-pill {
+    min-height: 34px;
+    padding: 7px 6px;
+    font-size: 0.68rem;
+  }
+
+  .usertest-shutter-button {
+    width: 78px;
+    height: 78px;
+    min-height: 78px;
+  }
+
+  .usertest-shutter-button span {
+    width: 54px;
+    height: 54px;
+  }
+
+  .usertest-review-screen img,
+  .usertest-result-screen img {
+    width: min(78vw, 310px);
+  }
+}
+
+@media (max-height: 700px) {
+  .usertest-viewfinder {
+    --focus-center-y: 47%;
+    --focus-size: 280px;
+    --focus-half: 140px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 700px) {
+  .usertest-viewfinder {
+    --focus-size: 70vw;
+    --focus-half: 35vw;
+  }
+}
+
+@media (max-height: 520px) {
+  .usertest-camera-layer {
+    padding-top: calc(10px + env(safe-area-inset-top));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .usertest-viewfinder {
+    --focus-center-y: 52%;
+    --focus-size: 170px;
+    --focus-half: 85px;
+  }
+
+  .usertest-camera-stage {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .usertest-readiness-row {
+    width: min(100%, 300px);
+  }
+
+  .usertest-shutter-button {
+    width: 64px;
+    height: 64px;
+    min-height: 64px;
+  }
+
+  .usertest-shutter-button span {
+    width: 44px;
+    height: 44px;
+  }
+}
